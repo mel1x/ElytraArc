@@ -2,7 +2,7 @@
 
 Client-side Minecraft mod for **Fabric**, **NeoForge**, and **Forge** that draws a minimal airflow line around the crosshair showing the optimal elytra glide angle.
 
-![ElytraArc optimal glide indicator in flight](banner.gif)
+<img src="https://raw.githubusercontent.com/mel1x/ElytraArc/refs/heads/main/banner.gif" alt="ElytraArc optimal glide indicator in flight">
 
 ## Features
 

@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": "Elytra Arc translations and icon",
+    "pack_format": 15,
+    "supported_formats": [15, 150],
+    "min_format": 15,
+    "max_format": 150
+  }
+}

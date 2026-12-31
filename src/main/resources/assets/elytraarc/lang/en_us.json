@@ -1,0 +1,57 @@
+{
+  "key.elytraarc.toggle": "Toggle Elytra Arc",
+  "key.elytraarc.mode": "Switch Glide Mode",
+  "key.elytraarc.config": "Open Elytra Arc Settings",
+  "key.categories.elytraarc": "Elytra Arc",
+  "key.category.elytraarc.main": "Elytra Arc",
+
+  "modmenu.summaryTranslation.elytraarc": "Thin airflow arc showing the optimal elytra glide angle.",
+  "modmenu.descriptionTranslation.elytraarc": "Draws a subtle, animated airflow arc around the crosshair indicating the optimal elytra pitch for maximum distance without fireworks.",
+
+  "elytraarc.config.title": "Elytra Arc - Settings",
+  "elytraarc.config.section.flight": "Flight & Angle",
+  "elytraarc.config.section.appearance": "Airflow Appearance",
+  "elytraarc.config.button.save": "Save",
+  "elytraarc.config.button.cancel": "Cancel",
+  "elytraarc.config.button.reset_all": "Reset all",
+  "elytraarc.config.hint.default": "Hover an option for details · Esc discards changes",
+  "elytraarc.config.preview.label": "Live preview",
+  "elytraarc.config.preview.optimal": "Optimal glide",
+  "elytraarc.config.preview.dive": "Diving · pull up",
+  "elytraarc.config.preview.climb": "Climbing · push down",
+
+  "elytraarc.mode.steady": "Steady Glide",
+  "elytraarc.mode.swoop": "Wave Glide (40/40)",
+
+  "elytraarc.toast.enabled": "Elytra Arc: ON",
+  "elytraarc.toast.disabled": "Elytra Arc: OFF",
+  "elytraarc.toast.mode_steady": "Elytra Arc mode: Steady Glide",
+  "elytraarc.toast.mode_swoop": "Elytra Arc mode: Wave Glide (40/40)",
+
+  "elytraarc.option.enabled": "Show Elytra Arc",
+  "elytraarc.option.enabled.tooltip": "Shows or hides the airflow arc while gliding with elytra.",
+
+  "elytraarc.option.flight_mode": "Glide mode",
+  "elytraarc.option.flight_mode.tooltip": "Steady Glide holds the best cruise ratio (~10:1). Wave Glide alternates 40° dives and climbs for maximum distance.",
+
+  "elytraarc.option.dynamic_speed_assist": "Dynamic speed assist",
+  "elytraarc.option.dynamic_speed_assist.tooltip": "In Steady Glide, dips slightly when slow to build speed and lifts slightly when fast to recover altitude.",
+
+  "elytraarc.option.show_in_third_person": "Show in third person",
+  "elytraarc.option.show_in_third_person.tooltip": "Keep displaying the airflow arc when flying in third-person camera view.",
+
+  "elytraarc.option.show_metrics": "Show angle & speed readout",
+  "elytraarc.option.show_metrics.tooltip": "Displays a tiny pitch and horizontal speed line beneath the airflow arc.",
+
+  "elytraarc.option.arc_radius": "Arc radius",
+  "elytraarc.option.arc_radius.tooltip": "Distance of the airflow streamlines from the crosshair center (14–44 px).",
+
+  "elytraarc.option.line_thickness": "Line thickness",
+  "elytraarc.option.line_thickness.tooltip": "Stroke width of the airflow line (0.8–2.5 px).",
+
+  "elytraarc.option.opacity": "Opacity",
+  "elytraarc.option.opacity.tooltip": "Overall transparency of the airflow arc (20–100%).",
+
+  "elytraarc.option.airflow_animation": "Airflow animation",
+  "elytraarc.option.airflow_animation.tooltip": "Enables subtle speed-scaled slipstream shimmer and outer wisps along the arc."
+}

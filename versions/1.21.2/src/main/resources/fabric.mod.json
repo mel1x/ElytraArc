@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "elytraarc",
+  "version": "${version}",
+  "name": "Elytra Arc",
+  "description": "Thin airflow arc around the crosshair showing the optimal elytra glide angle for maximum range without fireworks.",
+  "authors": ["Mel1x"],
+  "license": "MITNC-1.0",
+  "icon": "assets/elytraarc/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["mix.elytraarc.ElytraArcClient"],
+    "modmenu": ["mix.elytraarc.integrations.ModMenuIntegration"]
+  },
+  "mixins": ["elytraarc.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": ">=1.21.2 <1.21.5",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

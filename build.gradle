@@ -1,0 +1,272 @@
+import org.apache.tools.ant.filters.ReplaceTokens
+
+plugins {
+	id 'base'
+	id 'fabric-loom' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+def minecraftTargets = [
+	'1.20.1': [
+		minecraft: '1.20.1', yarn: '1.20.1+build.10', java: 17,
+		loader: '0.16.14', fabricApi: '0.92.9+1.20.1',
+		modMenu: '7.2.2',
+		legacy: true, legacyClient: true, renderTickCounter: false
+	],
+	'1.21.1': [
+		minecraft: '1.21.1', yarn: '1.21.1+build.3', java: 21,
+		loader: '0.18.4', fabricApi: '0.116.9+1.21.1',
+		modMenu: '11.0.3',
+		legacy: true, legacyClient: true, renderTickCounter: true,
+		releaseName: '1.21.1'
+	],
+	'1.21.2': [
+		minecraft: '1.21.2', yarn: '1.21.2+build.1', java: 21,
+		loader: '0.18.4', fabricApi: '0.106.1+1.21.2',
+		modMenu: '12.0.1',
+		legacy: true, legacyClient: true, renderTickCounter: true,
+		releaseName: '1.21.2-1.21.4'
+	],
+	'1.21.5': [
+		minecraft: '1.21.5', yarn: '1.21.5+build.1', java: 21,
+		loader: '0.18.4', fabricApi: '0.128.2+1.21.5',
+		modMenu: '14.0.1',
+		legacy: true, legacyClient: true, renderTickCounter: true,
+		releaseName: '1.21.5-1.21.6'
+	],
+	'1.21.7': [
+		minecraft: '1.21.7', yarn: '1.21.7+build.8', java: 21,
+		loader: '0.16.14', fabricApi: '0.129.0+1.21.7',
+		modMenu: '15.0.0-beta.3',
+		legacy: true, legacyClient: true, renderTickCounter: true,
+		releaseName: '1.21.7-1.21.8'
+	],
+	'1.21.11': [
+		minecraft: '1.21.11', yarn: '1.21.11+build.6', java: 21,
+		loader: '0.18.4', fabricApi: '0.141.4+1.21.11',
+		modMenu: '17.0.1-beta.1',
+		legacy: true, legacyClient: false, renderTickCounter: true,
+		releaseName: '1.21.9-1.21.11'
+	],
+	'26.1': [
+		minecraft: '26.1', java: 25,
+		loader: '0.16.14',
+		modMenu: '18.0.0',
+		legacy: false
+	],
+	'26.2': [
+		minecraft: '26.2', java: 25,
+		loader: '0.19.3',
+		modMenu: '20.0.1',
+		legacy: false
+	],
+	'26.3': [
+		minecraft: '26.3', java: 25,
+		loader: '0.19.5',
+		modMenu: '21.0.0-beta.1',
+		legacy: false
+	],
+	'26.4': [
+		minecraft: '26.4.1', java: 25,
+		loader: '0.20.1',
+		modMenu: '22.0.0-rc.3',
+		releaseName: '26.4-26.4.1',
+		legacy: false
+	]
+]
+
+def compatibilityTargets = [
+	'1.21.2': [yarn: '1.21.2+build.1', fabricApi: '0.106.1+1.21.2', modMenu: '12.0.1'],
+	'1.21.3': [yarn: '1.21.3+build.2', fabricApi: '0.114.1+1.21.3', modMenu: '12.0.1'],
+	'1.21.4': [yarn: '1.21.4+build.8', fabricApi: '0.119.4+1.21.4', modMenu: '13.0.4'],
+	'1.21.5': [yarn: '1.21.5+build.1', fabricApi: '0.128.2+1.21.5', modMenu: '14.0.1'],
+	'1.21.6': [yarn: '1.21.6+build.1', fabricApi: '0.128.2+1.21.6', modMenu: '15.0.2'],
+	'1.21.7': [yarn: '1.21.7+build.8', fabricApi: '0.129.0+1.21.7', modMenu: '15.0.0-beta.3'],
+	'1.21.8': [yarn: '1.21.8+build.1', fabricApi: '0.136.1+1.21.8', modMenu: '15.0.2'],
+	'1.21.9': [yarn: '1.21.9+build.1', fabricApi: '0.134.1+1.21.9', modMenu: '16.0.1'],
+	'1.21.10': [yarn: '1.21.10+build.3', fabricApi: '0.138.4+1.21.10', modMenu: '16.0.1'],
+	'1.21.11': [yarn: '1.21.11+build.6', fabricApi: '0.141.4+1.21.11', modMenu: '17.0.1-beta.1']
+]
+
+subprojects {
+	def target = minecraftTargets[project.name]
+	if (target == null) {
+		throw new GradleException("Unknown Minecraft target: ${project.path}")
+	}
+	target = new LinkedHashMap(target)
+
+	def compatProject = rootProject.findProperty('compatProject')
+	def compatVersion = rootProject.findProperty('compatVersion')
+	if (compatProject == project.name && compatVersion != null) {
+		def compat = compatibilityTargets[compatVersion]
+		if (compat == null) {
+			throw new GradleException("Unknown compatibility-test version: ${compatVersion}")
+		}
+		target.putAll(compat)
+		target.minecraft = compatVersion
+	}
+
+	apply plugin: target.legacy ? 'fabric-loom' : 'net.fabricmc.fabric-loom'
+	apply plugin: 'maven-publish'
+
+	version = rootProject.mod_version
+	group = rootProject.maven_group
+
+	base {
+		archivesName = "${rootProject.archives_base_name}-${target.releaseName ?: target.minecraft}"
+	}
+
+	repositories {
+		maven { url = 'https://maven.terraformersmc.com/releases/' }
+	}
+
+	dependencies {
+		minecraft "com.mojang:minecraft:${target.minecraft}"
+
+		if (target.legacy) {
+			mappings "net.fabricmc:yarn:${target.yarn}:v2"
+			modImplementation "net.fabricmc:fabric-loader:${target.loader}"
+			modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabricApi}"
+			modCompileOnly "com.terraformersmc:modmenu:${target.modMenu}"
+		} else {
+			implementation "net.fabricmc:fabric-loader:${target.loader}"
+			compileOnly "com.terraformersmc:modmenu:${target.modMenu}"
+		}
+	}
+
+	def resourceDirectories = [
+		rootProject.file('src/main/resources'),
+		project.file('src/main/resources')
+	]
+
+	def prepareSources
+	if (target.legacy) {
+		def legacyBindings = [
+			glidingCall: project.name in ['1.20.1', '1.21.1'] ? 'isFallFlying()' : 'isGliding()',
+			scrollArgs: project.name == '1.20.1' ? 'double mx, double my, double dy' : 'double mx, double my, double dx, double dy',
+			sliderRender: project.name == '1.20.1' ? 'renderButton' : 'renderWidget',
+			backdrop: project.name == '1.20.1' ? 'g.fill(0, 0, width, height, 0x990A0D12);' :
+				project.name in ['1.21.1', '1.21.2', '1.21.5'] ? 'renderBackground(g, mouseX, mouseY, delta);' : ''
+		]
+
+		def rawDirs = [
+			rootProject.file('src/common/java'),
+			rootProject.file('src/legacy/java')
+		]
+		if (target.legacyClient) {
+			rawDirs << rootProject.file('src/legacy-pre-1.21.11/java')
+		}
+		if (target.renderTickCounter) {
+			rawDirs << rootProject.file('src/legacy-render-tick-counter/java')
+			resourceDirectories << rootProject.file('src/legacy/resources')
+		}
+		rawDirs << project.file('src/main/java')
+
+		prepareSources = tasks.register('prepareSources', Sync) {
+			inputs.properties(legacyBindings)
+			into layout.buildDirectory.dir('prepared/java')
+			filteringCharset = 'UTF-8'
+			from(rawDirs)
+			filter(ReplaceTokens, tokens: legacyBindings)
+		}
+	} else {
+		def newHud = project.name != '26.1'
+		def latest = project.name == '26.4'
+		def modernBindings = [
+			category: 'KeyMapping.Category.register(net.minecraft.resources.Identifier.parse("elytraarc:main"))',
+			categoryType: 'KeyMapping.Category',
+			graphics: 'GuiGraphicsExtractor',
+			render: 'extractRenderState',
+			text: 'centeredText',
+			drawText: 'text',
+			params: latest ? '' : ', int mouseX, int mouseY, float delta',
+			mxExpr: latest ? '(int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow())' : 'mouseX',
+			myExpr: latest ? '(int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow())' : 'mouseY',
+			scrollArgs: 'double mx, double my, double dx, double dy',
+			widgetRender: 'extractWidgetRenderState',
+			setVis: latest ? 'setVisible(vis)' : 'visible = vis',
+			backdrop: '',
+			gui: newHud ? 'gui.' : '',
+			screen: newHud ? 'gui.screen()' : 'screen',
+			hudHidden: newHud ? 'mc.gui.hud.isHidden()' : 'mc.options.hideGui',
+			hudTarget: newHud ? 'gui.Gui' : 'renderer.GameRenderer',
+			hudMethod: newHud ? 'extractRenderState' : 'extractGui'
+		]
+
+		resourceDirectories << rootProject.file('src/modern/resources')
+
+		prepareSources = tasks.register('prepareSources', Sync) {
+			inputs.properties(modernBindings)
+			into layout.buildDirectory.dir('prepared/java')
+			filteringCharset = 'UTF-8'
+			from(rootProject.file('src/common/java'))
+			from(rootProject.file('ports/java'))
+			from(rootProject.file('src/modern/java'))
+			from(project.file('src/main/java'))
+			filter(ReplaceTokens, tokens: modernBindings)
+		}
+	}
+
+	sourceSets {
+		main {
+			java.setSrcDirs([prepareSources])
+			resources.setSrcDirs(resourceDirectories)
+		}
+	}
+
+	processResources {
+		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+		inputs.property 'version', project.version
+		filesMatching('fabric.mod.json') {
+			expand version: project.version
+		}
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+		options.release = target.java
+	}
+
+	java {
+		withSourcesJar()
+		sourceCompatibility = JavaVersion.toVersion(target.java)
+		targetCompatibility = JavaVersion.toVersion(target.java)
+	}
+
+	tasks.named('sourcesJar') {
+		dependsOn prepareSources
+	}
+
+	jar {
+		inputs.property 'archivesName', project.base.archivesName
+		from(rootProject.file('LICENSE')) {
+			rename { "${it}_${inputs.properties.archivesName}" }
+		}
+	}
+
+	publishing {
+		publications {
+			create('mavenJava', MavenPublication) {
+				artifactId = project.base.archivesName.get()
+				from components.java
+			}
+		}
+	}
+}
+
+tasks.register('buildAll', Sync) {
+	group = 'build'
+	description = 'Builds every supported Minecraft version and collects the release JARs.'
+
+	def releaseJars = subprojects.collect {
+		def target = minecraftTargets[it.name]
+		it.tasks.named(target.legacy ? 'remapJar' : 'jar')
+	}
+	dependsOn subprojects.collect { it.tasks.named('build') }
+	from releaseJars
+	into layout.buildDirectory.dir('libs')
+}
+
+tasks.named('clean') {
+	dependsOn subprojects.collect { "${it.path}:clean" }
+}

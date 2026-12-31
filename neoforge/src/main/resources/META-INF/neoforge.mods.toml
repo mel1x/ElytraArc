@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="${loader_range}"
+license="MITNC-1.0"
+
+[[mods]]
+modId="elytraarc"
+version="${version}"
+displayName="Elytra Arc"
+description='''Thin airflow arc around the crosshair showing the optimal elytra glide angle for maximum range without fireworks.'''
+logoFile="assets/elytraarc/icon.png"
+
+[[mixins]]
+config="elytraarc.mixins.json"
+
+[[dependencies.elytraarc]]
+modId="neoforge"
+type="required"
+versionRange="${neo_dep}"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.elytraarc]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_dep}"
+ordering="NONE"
+side="CLIENT"

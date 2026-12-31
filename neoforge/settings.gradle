@@ -1,0 +1,23 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = "NeoForged"
+            url = "https://maven.neoforged.net/releases"
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = "ElytraArc-NeoForge"
+
+def targets = file('targets.properties').readLines().findAll { it.contains('=') }.collect { it.split('=')[0] }
+def onlyTarget = gradle.startParameter.projectProperties['onlyTarget']
+if (onlyTarget && !targets.contains(onlyTarget)) {
+    throw new GradleException("Unknown NeoForge target: ${onlyTarget}")
+}
+
+(onlyTarget ? [onlyTarget] : targets).each { target ->
+    include target
+    project(":${target}").projectDir = file("versions/${target}")
+}

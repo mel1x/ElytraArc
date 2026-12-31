@@ -1,0 +1,60 @@
+import org.apache.tools.ant.filters.ReplaceTokens
+
+def versionId = project.name
+def modern = versionId.startsWith('26.')
+def newHud = modern && !versionId.startsWith('26.1')
+def latest = versionId.startsWith('26.4')
+def oldForge = versionId == '1.20.1'
+def categories = modern || versionId in ['1.21.9', '1.21.10', '1.21.11']
+def forge = rootProject.name.endsWith('-Forge')
+def base = rootProject.projectDir.parentFile
+
+def bindings = [
+    category: categories ? 'KeyMapping.Category.register(net.minecraft.resources.Identifier.parse("elytraarc:main"))' : '"key.categories.elytraarc"',
+    categoryType: categories ? 'KeyMapping.Category' : 'String',
+    context: oldForge ? '' : 'FMLJavaModLoadingContext context',
+    extensions: oldForge ? 'net.minecraftforge.fml.ModLoadingContext.get()' : 'context',
+    contextInit: oldForge ? 'var context = FMLJavaModLoadingContext.get();' : '',
+    bus: categories ? 'RegisterKeyMappingsEvent.BUS' : versionId in ['1.21.6', '1.21.7', '1.21.8'] ?
+        'RegisterKeyMappingsEvent.getBus(context.getModBusGroup())' : 'context.getModEventBus()',
+    graphics: modern ? 'GuiGraphicsExtractor' : 'GuiGraphics',
+    render: modern ? 'extractRenderState' : 'render',
+    text: modern ? 'centeredText' : 'drawCenteredString',
+    drawText: modern ? 'text' : 'drawString',
+    params: latest ? '' : ', int mouseX, int mouseY, float delta',
+    mxExpr: latest ? '(int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow())' : 'mouseX',
+    myExpr: latest ? '(int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow())' : 'mouseY',
+    scrollArgs: oldForge ? 'double mx, double my, double dy' : 'double mx, double my, double dx, double dy',
+    widgetRender: modern ? 'extractWidgetRenderState' : 'renderWidget',
+    setVis: latest ? 'setVisible(vis)' : 'visible = vis',
+    backdrop: oldForge ? 'g.fill(0, 0, width, height, 0x990A0D12);' :
+        versionId in ['1.21.1', '1.21.2', '1.21.3', '1.21.4', '1.21.5'] ? 'renderBackground(g, mouseX, mouseY, delta);' : '',
+    gui: newHud ? 'gui.' : '',
+    screen: newHud ? 'gui.screen()' : 'screen',
+    hudHidden: newHud ? 'mc.gui.hud.isHidden()' : 'mc.options.hideGui',
+    hudTarget: newHud ? 'gui.Gui' : 'renderer.GameRenderer',
+    hudMethod: newHud ? 'extractRenderState' : modern ? 'extractGui' : 'render'
+]
+if (versionId in ['1.21.9', '1.21.10']) {
+    bindings.category = bindings.category.replace('Identifier', 'ResourceLocation')
+}
+
+def prepare = tasks.register('prepareClientSources', Sync) {
+    inputs.properties(bindings)
+    into layout.buildDirectory.dir('generated/client')
+    filteringCharset = 'UTF-8'
+    from(new File(base, 'ports/java'))
+    from(rootProject.file('src/main/java'))
+    from(new File(base, 'src/common/java')) {
+        filter { line -> line.replace('import net.fabricmc.loader.api.FabricLoader;',
+            forge ? 'import net.minecraftforge.fml.loading.FMLPaths;' : 'import net.neoforged.fml.loading.FMLPaths;')
+            .replace('FabricLoader.getInstance().getConfigDir()', 'FMLPaths.CONFIGDIR.get()') }
+    }
+    filter(ReplaceTokens, tokens: bindings)
+}
+sourceSets.main.java.setSrcDirs([prepare])
+sourceSets.main.resources.setSrcDirs([rootProject.file('src/main/resources'),
+    new File(base, 'src/main/resources'), new File(base, 'ports/resources')])
+if (forge) {
+    jar.manifest.attributes('MixinConfigs': 'elytraarc.mixins.json')
+}

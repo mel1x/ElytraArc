@@ -1,0 +1,57 @@
+{
+  "key.elytraarc.toggle": "Вкл/выкл Elytra Arc",
+  "key.elytraarc.mode": "Сменить режим планирования",
+  "key.elytraarc.config": "Открыть настройки Elytra Arc",
+  "key.categories.elytraarc": "Elytra Arc",
+  "key.category.elytraarc.main": "Elytra Arc",
+
+  "modmenu.summaryTranslation.elytraarc": "Тонкая линия воздушного потока для оптимального угла элитр.",
+  "modmenu.descriptionTranslation.elytraarc": "Рисует вокруг прицела тонкую анимированную линию воздушного потока, показывающую оптимальный угол планирования на элитрах для максимальной дальности без фейерверков.",
+
+  "elytraarc.config.title": "Elytra Arc - Настройки",
+  "elytraarc.config.section.flight": "Полёт и угол",
+  "elytraarc.config.section.appearance": "Внешний вид потока",
+  "elytraarc.config.button.save": "Сохранить",
+  "elytraarc.config.button.cancel": "Отмена",
+  "elytraarc.config.button.reset_all": "Сбросить всё",
+  "elytraarc.config.hint.default": "Наведите на настройку для описания · Esc - без сохранения",
+  "elytraarc.config.preview.label": "Предпросмотр",
+  "elytraarc.config.preview.optimal": "Оптимальный угол",
+  "elytraarc.config.preview.dive": "Пикирование · вверх",
+  "elytraarc.config.preview.climb": "Подъём · вниз",
+
+  "elytraarc.mode.steady": "Планирование",
+  "elytraarc.mode.swoop": "Волновой (40/40)",
+
+  "elytraarc.toast.enabled": "Elytra Arc: ВКЛ",
+  "elytraarc.toast.disabled": "Elytra Arc: ВЫКЛ",
+  "elytraarc.toast.mode_steady": "Режим Elytra Arc: Планирование",
+  "elytraarc.toast.mode_swoop": "Режим Elytra Arc: Волновой (40/40)",
+
+  "elytraarc.option.enabled": "Показывать Elytra Arc",
+  "elytraarc.option.enabled.tooltip": "Включает или скрывает линию воздушного потока во время полёта на элитрах.",
+
+  "elytraarc.option.flight_mode": "Режим полёта",
+  "elytraarc.option.flight_mode.tooltip": "Планирование держит лучший крейсерский угол (~10:1). Волновой чередует пикирование и подъём ±38–40° для максимальной дальности.",
+
+  "elytraarc.option.dynamic_speed_assist": "Учёт скорости",
+  "elytraarc.option.dynamic_speed_assist.tooltip": "В режиме планирования слегка опускает угол при низкой скорости и приподнимает при высокой для возврата высоты.",
+
+  "elytraarc.option.show_in_third_person": "От третьего лица",
+  "elytraarc.option.show_in_third_person.tooltip": "Продолжать отображать дугу воздушного потока в режиме камеры от третьего лица.",
+
+  "elytraarc.option.show_metrics": "Показывать угол и скорость",
+  "elytraarc.option.show_metrics.tooltip": "Отображает компактную строку текущего угла и горизонтальной скорости под дугой потока.",
+
+  "elytraarc.option.arc_radius": "Радиус дуги",
+  "elytraarc.option.arc_radius.tooltip": "Расстояние линий воздушного потока от центра прицела (14–44 px).",
+
+  "elytraarc.option.line_thickness": "Толщина линии",
+  "elytraarc.option.line_thickness.tooltip": "Толщина основной линии воздушного потока (0.8–2.5 px).",
+
+  "elytraarc.option.opacity": "Прозрачность",
+  "elytraarc.option.opacity.tooltip": "Общая непрозрачность линии воздушного потока (20–100%).",
+
+  "elytraarc.option.airflow_animation": "Анимация потока",
+  "elytraarc.option.airflow_animation.tooltip": "Добавляет лёгкую бегущую волну и внешние струйки потока, зависящие от скорости."
+}

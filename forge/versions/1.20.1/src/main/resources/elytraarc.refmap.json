@@ -1,0 +1,10 @@
+{
+  "mappings": {
+    "mix/elytraarc/mixin/ClientMixin": {
+      "tick": "Lnet/minecraft/client/Minecraft;m_91398_()V"
+    },
+    "mix/elytraarc/mixin/HudMixin": {
+      "render": "Lnet/minecraft/client/renderer/GameRenderer;m_109093_(FJZ)V"
+    }
+  }
+}
